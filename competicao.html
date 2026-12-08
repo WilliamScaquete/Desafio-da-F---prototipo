@@ -1,0 +1,956 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+
+<title>Classificação | Desafio da Fé</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+    --azul: #168BD2;
+    --azul-escuro: #0865A5;
+    --azul-claro: #65C8F2;
+    --fundo: #EAF7FF;
+    --branco: #ffffff;
+    --texto: #183247;
+    --cinza: #718596;
+    --borda: #DCECF6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
+    display: flex;
+}
+
+/* =================================
+   MENU LATERAL
+================================= */
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: white;
+    border-right: 1px solid #DCECF6;
+    padding: 30px 18px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 40px;
+    line-height: 1.1;
+    text-decoration: none;
+}
+
+.logo-cross {
+    color: #f4bd32;
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+.logo .t1,
+.logo .t2 {
+    font-size: 27px;
+    font-weight: 900;
+    line-height: 1.05;
+}
+
+.logo-cross {
+    color: #168BD2;
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 5px;
+}
+
+.logo .t1 {
+    font-size: 23px;
+    font-weight: 900;
+    color: #183247;
+    letter-spacing: 1px;
+}
+
+.logo .t2 {
+    font-size: 23px;
+    font-weight: 900;
+    color: #168BD2;
+}
+
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 2px solid transparent;
+    background: white;
+    border-radius: 15px;
+    text-align: left;
+    font-weight: bold;
+    color: #293b59;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.menu a.ativo {
+    color: #0865a5;
+    background: #eaf7ff;
+    border-color: #c6eaff;
+}
+
+.menu a:hover {
+    background: #eaf7ff;
+}
+
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #183247;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: .5px;
+    border: 2px solid transparent;
+    transition: .2s;
+}
+
+.menu a:hover {
+    background: #EAF7FF;
+    color: #0865A5;
+}
+
+.menu a.ativo {
+    background: #EAF7FF;
+    border-color: #B9E3FA;
+    color: #0865A5;
+}
+
+.sidebar .rodape {
+    margin-top: auto;
+    text-align: center;
+    color: #9AA7B4;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.sidebar .rodape strong {
+    display: block;
+    color: #183247;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+/* =================================
+   CONTEÚDO PRINCIPAL
+================================= */
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 40px 28px;
+    min-width: 0;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.hero .icone {
+    font-size: 48px;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin: 10px 0;
+}
+
+.hero p {
+    color: var(--cinza);
+    line-height: 1.6;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 15px;
+    background: #DDF4FF;
+    color: var(--azul-escuro);
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.mascote-competicao {
+    width: 325px;
+    height: 325px;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 12px;
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+.mascote-fala {
+    display: inline-block;
+    background: white;
+    color: #0865A5;
+    padding: 12px 20px;
+    border-radius: 15px;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(20,90,130,.07);
+}
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* =================================
+   PÓDIO
+================================= */
+
+.podio {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 14px;
+    margin: 45px auto;
+    max-width: 650px;
+}
+
+.podio-item {
+    flex: 1;
+    text-align: center;
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    padding: 22px 8px;
+    min-width: 0;
+    box-shadow: 0 8px 25px rgba(20, 90, 130, .07);
+}
+
+.podio-item.primeiro {
+    padding-top: 35px;
+    padding-bottom: 35px;
+    border: 2px solid #F3C94E;
+}
+
+.medalha {
+    font-size: 35px;
+}
+
+.avatar {
+    width: 54px;
+    height: 54px;
+    margin: 12px auto;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--fundo);
+    font-size: 25px;
+}
+
+.podio-item h3 {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.podio-item small {
+    color: var(--cinza);
+    display: block;
+    margin-top: 7px;
+}
+
+.podio-item strong {
+    color: var(--azul-escuro);
+    display: block;
+    margin-top: 10px;
+    font-size: 17px;
+}
+
+/* =================================
+   RANKING
+================================= */
+
+.secao-titulo {
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.ranking {
+    background: white;
+    border-radius: 18px;
+    padding: 22px;
+    border: 1px solid var(--borda);
+    box-shadow: 0 8px 25px rgba(20, 90, 130, .05);
+}
+
+.participante {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 10px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.participante:last-child {
+    border-bottom: none;
+}
+
+.participante.eu {
+    background: #EAF7FF;
+    border-radius: 12px;
+}
+
+.posicao {
+    width: 35px;
+    font-weight: 900;
+    color: var(--azul-escuro);
+    text-align: center;
+}
+
+.avatar-lista {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: var(--fundo);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.dados {
+    flex: 1;
+    min-width: 0;
+}
+
+.dados h3 {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.dados p {
+    color: var(--cinza);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.xp {
+    font-weight: 900;
+    color: var(--azul-escuro);
+    white-space: nowrap;
+}
+
+.vazio {
+    text-align: center;
+    padding: 40px 15px;
+    color: var(--cinza);
+    line-height: 1.7;
+}
+
+/* =================================
+   MEU DESEMPENHO
+================================= */
+
+.meu-desempenho {
+    margin-top: 28px;
+    background: linear-gradient(120deg, #168BD2, #0865A5);
+    color: white;
+    padding: 25px;
+    border-radius: 18px;
+}
+
+.meu-desempenho h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.estatisticas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.estatistica {
+    background: rgba(255,255,255,.14);
+    padding: 15px 8px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.estatistica strong {
+    display: block;
+    font-size: 25px;
+}
+
+.estatistica span {
+    font-size: 12px;
+    opacity: .9;
+}
+
+.atualizar {
+    display: block;
+    margin: 25px auto;
+    background: var(--azul);
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.atualizar:hover {
+    background: var(--azul-escuro);
+}
+
+footer {
+    text-align: center;
+    color: var(--cinza);
+    padding: 30px 10px;
+    font-size: 12px;
+}
+
+/* =================================
+   RESPONSIVIDADE
+================================= */
+
+@media(max-width: 760px) {
+
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        padding: 10px 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .logo {
+        margin: 0;
+        flex-direction: row;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .logo-cross {
+        font-size: 21px;
+        margin: 0 4px 0 0;
+    }
+
+    .logo .t1,
+    .logo .t2 {
+        display: inline;
+        font-size: 17px;
+    }
+
+    .menu {
+        flex-direction: row;
+        gap: 5px;
+        overflow-x: auto;
+        padding-bottom: 3px;
+    }
+
+    .menu a {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .sidebar .rodape {
+        display: none;
+    }
+
+    main {
+        padding: 25px 14px 40px;
+    }
+}
+
+@media(max-width: 550px) {
+
+    main {
+        margin-top: 0;
+    }
+
+    .podio {
+        gap: 7px;
+    }
+
+    .podio-item {
+        padding: 15px 5px;
+    }
+
+    .podio-item.primeiro {
+        padding-top: 25px;
+        padding-bottom: 25px;
+    }
+
+    .podio-item h3 {
+        font-size: 12px;
+    }
+
+    .medalha {
+        font-size: 28px;
+    }
+
+    .ranking {
+        padding: 12px;
+    }
+
+    .participante {
+        gap: 8px;
+        padding: 13px 5px;
+    }
+
+    .xp {
+        font-size: 12px;
+    }
+
+    .mascote-competicao {
+        width: 250px;
+        height: 250px;
+    }
+}
+
+@media(max-width: 360px) {
+
+    .estatisticas {
+        grid-template-columns: 1fr;
+    }
+
+    .menu a {
+        padding: 9px;
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =================================
+     MENU LATERAL
+================================= -->
+
+<aside class="sidebar">
+
+    <a href="index.html" class="logo">
+        <span class="logo-cross">✝</span>
+        <span class="t1">DESAFIO</span>
+        <span class="t2">DA FÉ.</span>
+    </a>
+
+    <nav class="menu">
+
+        <a href="index.html">
+            🏠 <span>INÍCIO</span>
+        </a>
+
+        <a href="index.html#trilhas">
+            🗺️ <span>TRILHAS</span>
+        </a>
+
+        <a href="competicao.html" class="ativo">
+            🏆 <span>CLASSIFICAÇÃO</span>
+        </a>
+
+        <a href="conquistas.html">
+            🎖️ <span>CONQUISTAS</span>
+        </a>
+
+        <a href="perfil.html">
+            👤 <span>PERFIL</span>
+        </a>
+
+    </nav>
+
+    <div class="rodape">
+        <strong>Uma jornada de fé.</strong>
+        DESAFIO DA FÉ © 2026
+    </div>
+
+</aside>
+
+<!-- =================================
+     CONTEÚDO
+================================= -->
+
+<main>
+
+    <section class="hero">
+
+        <img
+            src="imagens/mascote-fisico.png"
+            alt="Pombinha do Desafio da Fé"
+            class="mascote-competicao"
+        >
+
+        <h1>Classificação 🏆</h1>
+
+        <p>Uma jornada de fé, aprendizado e dedicação.</p>
+
+        <div class="mascote-fala">
+            Continue firme! Cada passo é uma conquista! 💙
+        </div>
+
+        <div class="status" id="status">
+            Conectando ao ranking...
+        </div>
+
+    </section>
+
+    <section id="podio" class="podio">
+        <div class="vazio">Carregando classificação...</div>
+    </section>
+
+    <h2 class="secao-titulo">🏅 Classificação geral</h2>
+
+    <section class="ranking" id="ranking">
+        <div class="vazio">Buscando participantes...</div>
+    </section>
+
+    <section class="meu-desempenho">
+
+        <h2>📊 Meu desempenho</h2>
+
+        <div class="estatisticas">
+
+            <div class="estatistica">
+                <strong id="minhaPosicao">—</strong>
+                <span>Minha posição</span>
+            </div>
+
+            <div class="estatistica">
+                <strong id="meuXP">0</strong>
+                <span>XP acumulado</span>
+            </div>
+
+            <div class="estatistica">
+                <strong id="minhasFases">0</strong>
+                <span>Lições concluídas</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <button class="atualizar" onclick="carregarRanking()">
+        ↻ Atualizar classificação
+    </button>
+
+    <footer>
+        DESAFIO DA FÉ © 2026 — Sua jornada começa aqui.
+    </footer>
+
+</main>
+
+<script>
+
+// ======================================
+// CONFIGURAÇÃO DO SUPABASE
+// ======================================
+
+const SUPABASE_URL = "COLOQUE_SUA_PROJECT_URL";
+const SUPABASE_KEY = "COLOQUE_SUA_PUBLISHABLE_KEY";
+
+let supabaseClient = null;
+
+const conectado =
+    SUPABASE_URL.startsWith("https://") &&
+    !SUPABASE_URL.includes("COLOQUE_SUA") &&
+    SUPABASE_KEY.length > 20 &&
+    !SUPABASE_KEY.includes("COLOQUE_SUA");
+
+if (conectado) {
+    supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+}
+
+// ======================================
+// IDENTIFICAÇÃO DO PARTICIPANTE
+// ======================================
+
+const participanteId = localStorage.getItem("desafioUsuarioId");
+
+// ======================================
+// NÍVEIS
+// ======================================
+
+function descobrirNivel(xp) {
+    if (xp >= 5000) return "🏆 Mestre da Fé";
+    if (xp >= 3000) return "💎 Discípulo Avançado";
+    if (xp >= 1500) return "🔥 Discípulo";
+    if (xp >= 500) return "⭐ Aprendiz";
+    return "🌱 Iniciante";
+}
+
+// ======================================
+// PÓDIO
+// ======================================
+
+function criarPodio(lista) {
+
+    const elemento = document.getElementById("podio");
+
+    if (!lista.length) {
+        elemento.innerHTML =
+            '<div class="vazio">Ainda não há participantes no ranking.</div>';
+        return;
+    }
+
+    const posicoes = [
+        { indice: 1, medalha: "🥈", classe: "segundo" },
+        { indice: 0, medalha: "🥇", classe: "primeiro" },
+        { indice: 2, medalha: "🥉", classe: "terceiro" }
+    ];
+
+    elemento.innerHTML = posicoes.map(pos => {
+
+        const pessoa = lista[pos.indice];
+
+        if (!pessoa) return `
+            <div class="podio-item ${pos.classe}">
+                <div class="medalha">${pos.medalha}</div>
+                <div class="avatar">🐦</div>
+                <h3>Aguardando</h3>
+                <small>—</small>
+            </div>
+        `;
+
+        return `
+            <div class="podio-item ${pos.classe}">
+                <div class="medalha">${pos.medalha}</div>
+                <div class="avatar">🐦</div>
+                <h3>${escapar(pessoa.nome)}</h3>
+                <small>${descobrirNivel(pessoa.xp)}</small>
+                <strong>${pessoa.xp} XP</strong>
+            </div>
+        `;
+
+    }).join("");
+}
+
+// ======================================
+// LISTA DE CLASSIFICAÇÃO
+// ======================================
+
+function criarRanking(lista) {
+
+    const elemento = document.getElementById("ranking");
+
+    if (!lista.length) {
+        elemento.innerHTML = `
+            <div class="vazio">
+                🐦 Nosso ranking ainda está vazio.<br>
+                Seja um dos primeiros a participar!
+            </div>
+        `;
+        return;
+    }
+
+    elemento.innerHTML = lista.map((pessoa, indice) => {
+
+        const souEu = pessoa.id === participanteId;
+
+        return `
+            <div class="participante ${souEu ? "eu" : ""}">
+
+                <div class="posicao">
+                    ${indice + 1}º
+                </div>
+
+                <div class="avatar-lista">🐦</div>
+
+                <div class="dados">
+                    <h3>
+                        ${escapar(pessoa.nome)}
+                        ${souEu ? " (Você)" : ""}
+                    </h3>
+
+                    <p>
+                        ${descobrirNivel(pessoa.xp)}
+                        • ${pessoa.fases} lições
+                    </p>
+                </div>
+
+                <div class="xp">
+                    ${pessoa.xp} XP
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+}
+
+// ======================================
+// PROTEÇÃO DE TEXTO
+// ======================================
+
+function escapar(valor) {
+    return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[caractere]);
+}
+
+// ======================================
+// MEU DESEMPENHO
+// ======================================
+
+function atualizarMeuDesempenho(lista) {
+
+    const pessoa = lista.find(
+        participante => participante.id === participanteId
+    );
+
+    if (!pessoa) {
+        document.getElementById("minhaPosicao").textContent = "—";
+        document.getElementById("meuXP").textContent = "0";
+        document.getElementById("minhasFases").textContent = "0";
+        return;
+    }
+
+    const posicao = lista.indexOf(pessoa) + 1;
+
+    document.getElementById("minhaPosicao").textContent =
+        posicao + "º";
+
+    document.getElementById("meuXP").textContent =
+        pessoa.xp;
+
+    document.getElementById("minhasFases").textContent =
+        pessoa.fases;
+}
+
+// ======================================
+// CARREGAR RANKING GLOBAL
+// ======================================
+
+async function carregarRanking() {
+
+    const status = document.getElementById("status");
+
+    if (!supabaseClient) {
+
+        status.textContent = "Configuração do Supabase pendente";
+
+        document.getElementById("ranking").innerHTML = `
+            <div class="vazio">
+                🔧 O ranking global está aguardando
+                a configuração do banco de dados.
+                <br><br>
+                Configure as credenciais e as tabelas
+                do Supabase para exibir os participantes.
+            </div>
+        `;
+
+        document.getElementById("podio").innerHTML = "";
+        return;
+    }
+
+    status.textContent = "Atualizando classificação...";
+
+    const { data, error } = await supabaseClient
+        .from("participantes")
+        .select("id, nome, xp, fases")
+        .order("xp", { ascending: false });
+
+    if (error) {
+
+        console.error(error);
+
+        status.textContent = "Erro ao carregar classificação";
+
+        document.getElementById("ranking").innerHTML = `
+            <div class="vazio">
+                Não foi possível carregar o ranking.
+                Verifique as tabelas e permissões do Supabase.
+            </div>
+        `;
+
+        return;
+    }
+
+    const lista = (data || []).map(pessoa => ({
+        ...pessoa,
+        xp: Number(pessoa.xp) || 0,
+        fases: Number(pessoa.fases) || 0
+    }));
+
+    criarPodio(lista);
+    criarRanking(lista);
+    atualizarMeuDesempenho(lista);
+
+    status.textContent = "🟢 Ranking global atualizado";
+}
+
+// ======================================
+// ATUALIZAÇÃO AUTOMÁTICA
+// ======================================
+
+carregarRanking();
+
+setInterval(carregarRanking, 30000);
+
+</script>
+
+</body>
+</html>

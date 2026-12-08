@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+
+    <title>Desafio da Fé | Bem-vindo</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+            font-family: Arial, sans-serif;
+        }
+
+        .tela {
+            position: fixed;
+            inset: 0;
+            background: #000;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .inicio {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0,0,0,.45);
+        }
+
+        .inicio button {
+            background: #168bd2;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 20px 35px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .inicio button:hover {
+            background: #0865a5;
+        }
+
+        .oculto {
+            display: none !important;
+        }
+
+        #erro {
+            position: absolute;
+            bottom: 25px;
+            left: 10px;
+            right: 10px;
+            color: white;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="tela">
+
+    <video id="videoIntro" playsinline preload="auto">
+        <source src="imagens/intro.mp4" type="video/mp4">
+    </video>
+
+    <div class="inicio" id="telaInicio">
+        <button id="botaoIniciar">
+            ▶ INICIAR EXPERIÊNCIA
+        </button>
+    </div>
+
+    <p id="erro"></p>
+
+</div>
+
+<script>
+const video = document.getElementById("videoIntro");
+const telaInicio = document.getElementById("telaInicio");
+const botao = document.getElementById("botaoIniciar");
+const erro = document.getElementById("erro");
+
+botao.addEventListener("click", async () => {
+    try {
+        video.currentTime = 0;
+        video.muted = false;
+        video.volume = 1;
+
+        await video.play();
+
+        telaInicio.classList.add("oculto");
+
+    } catch (e) {
+        erro.textContent = "Erro ao iniciar o vídeo.";
+        console.error(e);
+    }
+});
+
+video.addEventListener("ended", () => {
+    localStorage.setItem("desafioIntroConcluida2027", "sim");
+    window.location.href = "index.html";
+});
+
+video.addEventListener("error", () => {
+    erro.textContent = "Não foi possível carregar o vídeo.";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil – Desafio da Fé</title>
+<style>
+  :root{
+    --azul:#1d8fd4;
+    --azul-escuro:#0f6aa6;
+    --azul-claro:#e6f4fc;
+    --fundo:#f3faff;
+    --texto:#2b3a4a;
+    --cinza:#9aa7b4;
+    --dourado:#f5b82e;
+    --borda:#d9e7f1;
+    --erro:#d9534f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Nunito","Segoe UI",Arial,sans-serif;
+    background:linear-gradient(180deg,var(--fundo),#e8f5fd);
+    color:var(--texto);
+    min-height:100vh;
+    display:flex;
+  }
+
+  /* ===== Menu lateral ===== */
+  
+/* ===== MENU LATERAL PADRONIZADO ===== */
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-right: 1px solid #e5eaf0;
+    padding: 30px 18px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 40px;
+    line-height: 1.1;
+    text-decoration: none;
+}
+
+.logo-cross {
+    color: #f4bd32;
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+.logo .t1,
+.logo .t2 {
+    font-size: 27px;
+    font-weight: 900;
+    line-height: 1.05;
+}
+.logo .cruz {
+    color: #168bd2;
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 5px;
+}
+
+.logo .t1 {
+    display: block;
+    font-size: 23px;
+    font-weight: 900;
+    color: #293b59;
+    letter-spacing: 1px;
+}
+
+.logo .t2 {
+    display: block;
+    font-size: 23px;
+    font-weight: 900;
+    color: #168bd2;
+}
+
+/* NAVEGAÇÃO */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #293b59;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: .5px;
+    border: 2px solid transparent;
+    transition: .2s;
+}
+
+.menu a:hover {
+    background: #eaf7ff;
+    color: #0865a5;
+}
+
+.menu a.ativo {
+    background: #eaf7ff;
+    border-color: #b9e3fa;
+    color: #0865a5;
+}
+
+/* RODAPÉ */
+
+.sidebar .rodape {
+    margin-top: auto;
+    text-align: center;
+    color: #9aa7b4;
+    font-size: 12px;
+}
+
+.sidebar .rodape strong {
+    display: block;
+    color: #293b59;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+/* CELULAR */
+
+@media(max-width:760px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        padding: 10px 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        overflow: visible;
+    }
+
+    .logo {
+        margin: 0;
+        flex-direction: row;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .logo .cruz {
+        font-size: 21px;
+        margin: 0 4px 0 0;
+    }
+
+    .logo .t1,
+    .logo .t2 {
+        display: inline;
+        font-size: 17px;
+    }
+
+    
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 2px solid transparent;
+    background: white;
+    border-radius: 15px;
+    text-align: left;
+    font-weight: bold;
+    color: #293b59;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.menu a.ativo {
+    color: #0865a5;
+    background: #eaf7ff;
+    border-color: #c6eaff;
+}
+
+.menu a:hover {
+    background: #eaf7ff;
+}
+
+
+    .menu a {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .sidebar .rodape {
+        display: none;
+    }
+
+    main {
+        padding: 20px 14px 50px;
+    }
+}
+
+  /* ===== Conteúdo ===== */
+  main{flex:1;padding:32px 28px 60px;max-width:760px;margin:0 auto;width:100%}
+
+  .topo{
+    background:linear-gradient(135deg,var(--azul),var(--azul-escuro));
+    color:#fff;border-radius:20px;padding:26px 28px;
+    display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+    box-shadow:0 6px 0 rgba(15,106,166,.35);
+  }
+  .avatar-grande{
+    width:96px;height:96px;border-radius:50%;background:#fff;border:4px solid var(--dourado);
+    display:flex;align-items:center;justify-content:center;font-size:52px;flex-shrink:0;
+  }
+  .topo small{font-size:11px;font-weight:800;letter-spacing:1px;opacity:.85}
+  .topo h1{font-size:28px;margin:4px 0;word-break:break-word}
+  .topo p{font-size:14px;opacity:.9}
+
+  .cartao{
+    background:#fff;border:2px solid var(--borda);border-radius:18px;
+    padding:20px 22px;margin-top:18px;box-shadow:0 4px 0 var(--borda);
+  }
+  .cartao h2{font-size:17px;color:#27406b;margin-bottom:14px}
+
+  label{display:block;font-weight:800;font-size:13px;color:var(--azul-escuro);margin-bottom:6px}
+  input[type=text]{
+    width:100%;padding:13px 14px;border:2px solid var(--borda);border-radius:12px;
+    font-family:inherit;font-size:16px;font-weight:700;color:var(--texto);outline:none;transition:.15s;
+  }
+  input[type=text]:focus{border-color:var(--azul);box-shadow:0 0 0 3px rgba(29,143,212,.15)}
+  .dica{font-size:12px;color:var(--cinza);margin-top:6px;display:flex;justify-content:space-between}
+  .dica .erro{color:var(--erro);font-weight:700}
+
+  /* escolha de avatar */
+  .avatares{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:10px}
+  .avatares button{
+    aspect-ratio:1;border-radius:50%;border:3px solid var(--borda);background:var(--azul-claro);
+    font-size:28px;cursor:pointer;transition:.15s;font-family:inherit;
+  }
+  .avatares button:hover{transform:scale(1.08)}
+  .avatares button.escolhido{border-color:var(--dourado);background:#fff3cf;transform:scale(1.08)}
+
+  /* botões */
+  .acoes{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .btn{
+    border:none;border-radius:12px;padding:13px 22px;font-family:inherit;font-weight:900;
+    font-size:14px;letter-spacing:.5px;cursor:pointer;transition:.1s;
+  }
+  .btn-principal{background:var(--azul);color:#fff;box-shadow:0 4px 0 var(--azul-escuro)}
+  .btn-principal:active{transform:translateY(3px);box-shadow:0 1px 0 var(--azul-escuro)}
+  .btn-sec{background:#fff;color:var(--azul-escuro);border:2px solid var(--borda);box-shadow:0 4px 0 var(--borda)}
+  .btn-sec:active{transform:translateY(3px);box-shadow:0 1px 0 var(--borda)}
+  .btn-perigo{background:#fff;color:var(--erro);border:2px solid #f0c4c3;box-shadow:0 4px 0 #f0c4c3}
+  .btn-perigo:active{transform:translateY(3px);box-shadow:0 1px 0 #f0c4c3}
+
+  /* estatísticas */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .stat{background:var(--azul-claro);border-radius:14px;padding:14px 8px;text-align:center}
+  .stat b{display:block;font-size:24px;color:var(--azul-escuro)}
+  .stat span{font-size:12px;font-weight:800;color:#6b7c8d}
+
+  .aviso-local{font-size:12px;color:#7b8c9c;margin-top:14px;text-align:center}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);
+    background:#27406b;color:#fff;padding:12px 22px;border-radius:14px;font-weight:800;
+    transition:transform .35s;z-index:10;
+  }
+  .toast.mostrar{transform:translate(-50%,0)}
+
+  @media(max-width:760px){
+    body{flex-direction:column}
+    .sidebar{width:100%;height:auto;position:static;padding:12px;flex-direction:row;align-items:center;gap:10px;overflow-x:auto}
+    .logo{margin:0;flex-shrink:0}
+    .logo .t1,.logo .t2{display:inline;font-size:16px}
+    .menu{display:flex;gap:6px}
+    .menu a{margin:0;white-space:nowrap;padding:8px 10px}
+    .sidebar .rodape{display:none}
+    main{padding:20px 14px 50px}
+    .topo h1{font-size:22px}
+  }
+</style>
+</head>
+<body>
+
+
+<aside class="sidebar">
+
+    <a href="index.html" class="logo">
+        <span class="cruz">✝</span>
+        <span class="t1">DESAFIO</span>
+        <span class="t2">DA FÉ.</span>
+    </a>
+
+    <nav class="menu">
+
+        <a href="index.html">🏠 <span>INÍCIO</span></a>
+
+        <a href="index.html#trilhas">🗺️ <span>TRILHAS</span></a>
+
+        <a href="competicao.html">🏆 <span>CLASSIFICAÇÃO</span></a>
+
+        <a href="conquistas.html" class="ativo">🎖️ <span>CONQUISTAS</span></a>
+
+        <a href="perfil.html">👤 <span>PERFIL</span></a>
+
+    </nav>
+
+    <div class="rodape">
+        <strong>Uma jornada de fé.</strong>
+        DESAFIO DA FÉ © 2027
+    </div>
+
+</aside>
+
+
+<main>
+  <section class="topo">
+    <div class="avatar-grande" id="avatarGrande">🕊️</div>
+    <div>
+      <small>SEU PERFIL</small>
+      <h1 id="nomeTopo">Peregrino</h1>
+      <p id="frase">Personalize seu nome e continue sua jornada.</p>
+    </div>
+  </section>
+
+  <section class="cartao">
+    <h2>✏️ Personalizar</h2>
+
+    <label for="nome">Seu nome</label>
+    <input type="text" id="nome" maxlength="20" placeholder="Digite seu nome" autocomplete="off">
+    <div class="dica">
+      <span id="msgErro" class="erro"></span>
+      <span id="contagem">0/20</span>
+    </div>
+
+    <label style="margin-top:18px">Escolha seu avatar</label>
+    <div class="avatares" id="avatares"></div>
+
+    <div class="acoes">
+      <button class="btn btn-principal" id="btnSalvar">SALVAR</button>
+      <button class="btn btn-perigo" id="btnApagar">APAGAR MEUS DADOS</button>
+    </div>
+    <p class="aviso-local">🔒 Seus dados ficam guardados somente neste dispositivo.</p>
+  </section>
+
+  <section class="cartao">
+    <h2>📊 Seu progresso</h2>
+    <div class="stats">
+      <div class="stat"><b id="stConq">0</b><span>CONQUISTAS</span></div>
+      <div class="stat"><b id="stXp">0</b><span>XP</span></div>
+      <div class="stat"><b id="stDias">0</b><span>DIAS SEGUIDOS</span></div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   PERFIL – tudo é salvo no localStorage do navegador,
+   ou seja, só existe no dispositivo da pessoa.
+   ========================================================= */
+const CHAVE_PERFIL = "desafioFe_perfil";
+const CHAVE_CONQ   = "desafioFe_conquistas";
+const NOME_PADRAO  = "Peregrino";
+const AVATARES     = ["🕊️","✝️","📖","⭐","🔥","🌿","🙏","👑","🦁","🐑","🌅","💙"];
+
+let perfil = { nome:"", avatar:"🕊️" };
+let avatarEscolhido = "🕊️";
+
+/* ---------- ler / gravar ---------- */
+function lerPerfil(){
+  try{
+    const p = JSON.parse(localStorage.getItem(CHAVE_PERFIL));
+    if (p && typeof p === "object") return { nome: p.nome || "", avatar: p.avatar || "🕊️" };
+  }catch(e){}
+  return { nome:"", avatar:"🕊️" };
+}
+function gravarPerfil(p){
+  try{ localStorage.setItem(CHAVE_PERFIL, JSON.stringify(p)); return true; }
+  catch(e){ return false; }
+}
+
+/* ---------- elementos ---------- */
+const $nome   = document.getElementById("nome");
+const $erro   = document.getElementById("msgErro");
+const $cont   = document.getElementById("contagem");
+const $topo   = document.getElementById("nomeTopo");
+const $avG    = document.getElementById("avatarGrande");
+const $avs    = document.getElementById("avatares");
+const $toast  = document.getElementById("toast");
+
+/* ---------- avatares ---------- */
+function desenharAvatares(){
+  $avs.innerHTML = "";
+  AVATARES.forEach(a=>{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = a;
+    b.setAttribute("aria-label","Avatar " + a);
+    if (a === avatarEscolhido) b.classList.add("escolhido");
+    b.addEventListener("click", ()=>{
+      avatarEscolhido = a;
+      $avG.textContent = a;
+      desenharAvatares();
+    });
+    $avs.appendChild(b);
+  });
+}
+
+/* ---------- pré-visualização enquanto digita ---------- */
+$nome.addEventListener("input", ()=>{
+  $cont.textContent = $nome.value.length + "/20";
+  $erro.textContent = "";
+  $topo.textContent = $nome.value.trim() || NOME_PADRAO;
+});
+
+/* ---------- salvar ---------- */
+function salvar(){
+  const nome = $nome.value.trim().replace(/\s+/g," ");
+  if (nome.length < 2){
+    $erro.textContent = "Digite pelo menos 2 letras.";
+    $nome.focus();
+    return;
+  }
+  perfil = { nome, avatar: avatarEscolhido };
+  if (gravarPerfil(perfil)){
+    atualizarTela();
+    aviso("✔ Perfil salvo neste dispositivo!");
+  } else {
+    aviso("Não foi possível salvar (armazenamento bloqueado).");
+  }
+}
+document.getElementById("btnSalvar").addEventListener("click", salvar);
+$nome.addEventListener("keydown", e=>{ if (e.key === "Enter") salvar(); });
+
+/* ---------- apagar ---------- */
+document.getElementById("btnApagar").addEventListener("click", ()=>{
+  if (!confirm("Tem certeza? Seu nome e avatar serão apagados deste dispositivo.")) return;
+  try{ localStorage.removeItem(CHAVE_PERFIL); }catch(e){}
+  perfil = { nome:"", avatar:"🕊️" };
+  avatarEscolhido = "🕊️";
+  $nome.value = "";
+  atualizarTela();
+  desenharAvatares();
+  aviso("Dados do perfil apagados.");
+});
+
+/* ---------- atualizar tela ---------- */
+function atualizarTela(){
+  $topo.textContent = perfil.nome || NOME_PADRAO;
+  $avG.textContent  = perfil.avatar;
+  $cont.textContent = $nome.value.length + "/20";
+  document.getElementById("frase").textContent =
+    perfil.nome ? "Que a paz esteja com você, " + perfil.nome + "! 🕊️"
+                : "Personalize seu nome e continue sua jornada.";
+  document.title = (perfil.nome ? perfil.nome + " – " : "") + "Perfil – Desafio da Fé";
+}
+
+/* ---------- estatísticas (lê o que as outras páginas salvaram) ---------- */
+function lerNumero(chave){
+  try{ const n = parseInt(localStorage.getItem(chave),10); return isNaN(n) ? 0 : n; }
+  catch(e){ return 0; }
+}
+function carregarStats(){
+  let conq = 0;
+  try{ conq = (JSON.parse(localStorage.getItem(CHAVE_CONQ)) || []).length; }catch(e){}
+  document.getElementById("stConq").textContent = conq;
+  document.getElementById("stXp").textContent   = lerNumero("desafioFe_xp");
+  document.getElementById("stDias").textContent = lerNumero("desafioFe_dias");
+}
+
+/* ---------- aviso ---------- */
+function aviso(t){
+  $toast.textContent = t;
+  $toast.classList.add("mostrar");
+  setTimeout(()=>$toast.classList.remove("mostrar"), 2400);
+}
+
+/* ---------- início ---------- */
+perfil = lerPerfil();
+avatarEscolhido = perfil.avatar;
+$nome.value = perfil.nome;
+atualizarTela();
+desenharAvatares();
+carregarStats();
+
+/* =========================================================
+   PARA USAR O NOME EM OUTRAS PÁGINAS (ex.: index.html):
+
+     const p = JSON.parse(localStorage.getItem("desafioFe_perfil") || "{}");
+     const nome   = p.nome   || "Peregrino";
+     const avatar = p.avatar || "🕊️";
+   ========================================================= */
+</script>
+</body>
+</html>

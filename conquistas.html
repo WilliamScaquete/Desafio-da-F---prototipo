@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conquistas – Desafio da Fé</title>
+<style>
+  :root{
+    --azul:#1d8fd4;
+    --azul-escuro:#0f6aa6;
+    --azul-claro:#e6f4fc;
+    --fundo:#f3faff;
+    --texto:#2b3a4a;
+    --cinza:#9aa7b4;
+    --dourado:#f5b82e;
+    --borda:#d9e7f1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Nunito","Segoe UI",Arial,sans-serif;
+    background:linear-gradient(180deg,var(--fundo),#e8f5fd);
+    color:var(--texto);
+    min-height:100vh;
+    display:flex;
+  }
+
+  /* ===== Menu lateral ===== */
+  
+/* ===== MENU LATERAL PADRONIZADO ===== */
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-right: 1px solid #e5eaf0;
+    padding: 30px 18px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 40px;
+    line-height: 1.1;
+    text-decoration: none;
+}
+
+.logo .cruz {
+    color: #168bd2;
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 5px;
+}
+
+.logo .t1 {
+    display: block;
+    font-size: 23px;
+    font-weight: 900;
+    color: #293b59;
+    letter-spacing: 1px;
+}
+
+.logo .t2 {
+    display: block;
+    font-size: 23px;
+    font-weight: 900;
+    color: #168bd2;
+}
+
+/* NAVEGAÇÃO */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #293b59;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: .5px;
+    border: 2px solid transparent;
+    transition: .2s;
+}
+
+.menu a:hover {
+    background: #eaf7ff;
+    color: #0865a5;
+}
+
+.menu a.ativo {
+    background: #eaf7ff;
+    border-color: #b9e3fa;
+    color: #0865a5;
+}
+
+/* RODAPÉ */
+
+.sidebar .rodape {
+    margin-top: auto;
+    text-align: center;
+    color: #9aa7b4;
+    font-size: 12px;
+}
+
+.sidebar .rodape strong {
+    display: block;
+    color: #293b59;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+/* CELULAR */
+
+@media(max-width:760px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        padding: 10px 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        overflow: visible;
+    }
+
+    .logo-cross {
+    color: #f4bd32;
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+.logo .t1,
+.logo .t2 {
+    font-size: 27px;
+    font-weight: 900;
+    line-height: 1.05;
+}
+ 
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 2px solid transparent;
+    background: white;
+    border-radius: 15px;
+    text-align: left;
+    font-weight: bold;
+    color: #293b59;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.menu a.ativo {
+    color: #0865a5;
+    background: #eaf7ff;
+    border-color: #c6eaff;
+}
+
+.menu a:hover {
+    background: #eaf7ff;
+}
+
+
+    .menu a {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .sidebar .rodape {
+        display: none;
+    }
+
+    main {
+        padding: 20px 14px 50px;
+    }
+}
+
+
+  /* ===== Conteúdo ===== */
+  main{flex:1;padding:32px 28px 60px;max-width:980px;margin:0 auto;width:100%}
+
+  .topo{
+    background:linear-gradient(135deg,var(--azul),var(--azul-escuro));
+    color:#fff;border-radius:20px;padding:24px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    box-shadow:0 6px 0 rgba(15,106,166,.35);
+  }
+  .topo small{font-size:11px;font-weight:800;letter-spacing:1px;opacity:.85}
+  .topo h1{font-size:28px;margin:4px 0}
+  .topo p{font-size:14px;opacity:.9}
+  .progresso{min-width:150px;text-align:center}
+  .progresso .num{font-size:26px;font-weight:900}
+  .barra{height:8px;background:rgba(255,255,255,.35);border-radius:99px;overflow:hidden;margin-top:6px}
+  .barra span{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .6s}
+
+  /* filtros */
+  .filtros{display:flex;gap:8px;margin:22px 0 16px;flex-wrap:wrap}
+  .filtros button{
+    border:2px solid var(--borda);background:#fff;color:var(--azul-escuro);
+    padding:8px 16px;border-radius:99px;font-weight:800;font-size:13px;cursor:pointer;
+    font-family:inherit;transition:.15s;
+  }
+  .filtros button.ativo{background:var(--azul);border-color:var(--azul);color:#fff}
+
+  /* lista */
+  .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+
+  .conquista{
+    display:flex;align-items:center;gap:16px;background:#fff;border:2px solid var(--borda);
+    border-radius:18px;padding:14px 16px;box-shadow:0 4px 0 var(--borda);
+    transition:transform .15s;animation:entrar .4s both;
+  }
+  .conquista:hover{transform:translateY(-2px)}
+  @keyframes entrar{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .foto{
+    position:relative;width:84px;height:84px;flex-shrink:0;border-radius:50%;
+    background:var(--azul-claro);border:3px solid #bfe0f4;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .foto img{width:100%;height:100%;object-fit:cover;display:block}
+
+  .info h3{font-size:16px;margin-bottom:3px;color:#27406b}
+  .info p{font-size:13px;color:#6b7c8d;line-height:1.35}
+  .tag{
+    display:inline-block;margin-top:8px;font-size:11px;font-weight:800;
+    padding:3px 10px;border-radius:99px;letter-spacing:.4px;
+  }
+
+  /* ===== Estado BLOQUEADO ===== */
+  .conquista.bloqueada{background:#f6f8fa;box-shadow:0 4px 0 #e2e8ee}
+  .conquista.bloqueada .foto{border-color:#cfd8e0;background:#e4e9ee}
+  .conquista.bloqueada .foto img{filter:grayscale(1) brightness(.85) contrast(.9);opacity:.55}
+  .conquista.bloqueada .foto::after{
+    content:"🔒";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:30px;background:rgba(60,72,86,.35);
+  }
+  .conquista.bloqueada h3{color:#8795a3}
+  .conquista.bloqueada .tag{background:#e4e9ee;color:#7e8c99}
+
+  /* ===== Estado DESBLOQUEADO ===== */
+  .conquista.desbloqueada{border-color:#f3d37a;box-shadow:0 4px 0 #f3d37a}
+  .conquista.desbloqueada .foto{border-color:var(--dourado)}
+  .conquista.desbloqueada .tag{background:#fff3cf;color:#a87400}
+
+  .vazio{text-align:center;color:var(--cinza);padding:40px 0;grid-column:1/-1}
+
+  /* aviso */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);
+    background:#27406b;color:#fff;padding:12px 22px;border-radius:14px;font-weight:800;
+    transition:transform .35s;z-index:10;
+  }
+  .toast.mostrar{transform:translate(-50%,0)}
+
+  /* celular */
+  @media(max-width:760px){
+    body{flex-direction:column}
+    .sidebar{width:100%;height:auto;position:static;padding:12px;flex-direction:row;align-items:center;gap:10px;overflow-x:auto}
+    .logo{margin:0;flex-shrink:0}
+    .logo .t1,.logo .t2{display:inline;font-size:16px}
+    .menu{display:flex;gap:6px}
+    .menu a{margin:0;white-space:nowrap;padding:8px 10px}
+    .sidebar .rodape{display:none}
+    main{padding:20px 14px 50px}
+    .topo h1{font-size:22px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Menu lateral (igual ao do site) -->
+
+<aside class="sidebar">
+
+    <a href="index.html" class="logo">
+        <span class="cruz">✝</span>
+        <span class="t1">DESAFIO</span>
+        <span class="t2">DA FÉ.</span>
+    </a>
+
+    <nav class="menu">
+
+        <a href="index.html">🏠 <span>INÍCIO</span></a>
+
+        <a href="index.html#trilhas">🗺️ <span>TRILHAS</span></a>
+
+        <a href="competicao.html">🏆 <span>CLASSIFICAÇÃO</span></a>
+
+        <a href="conquistas.html" class="ativo">🎖️ <span>CONQUISTAS</span></a>
+
+        <a href="perfil.html">👤 <span>PERFIL</span></a>
+
+    </nav>
+
+    <div class="rodape">
+        <strong>Uma jornada de fé.</strong>
+        DESAFIO DA FÉ © 2027
+    </div>
+
+</aside>
+
+
+<main>
+  <section class="topo">
+    <div>
+      <small>SUAS MEDALHAS</small>
+      <h1>Conquistas 🎖️</h1>
+      <p>Complete lições e desafios para desbloquear cada medalha.</p>
+    </div>
+    <div class="progresso">
+      <div class="num" id="contador">0/0</div>
+      <div class="barra"><span id="barra"></span></div>
+    </div>
+  </section>
+
+  <div class="filtros" id="filtros">
+    <button data-f="todas" class="ativo">Todas</button>
+    <button data-f="desbloqueadas">Desbloqueadas</button>
+    <button data-f="bloqueadas">Bloqueadas</button>
+  </div>
+
+  <section class="lista" id="lista"></section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   LISTA DE CONQUISTAS
+   - id:   identificador único
+   - nome: nome que aparece na tela
+   - desc: como desbloquear
+   - foto: caminho da imagem (ex: "imagens/conquistas/primeiro-passo.png")
+           Se deixar vazio ou a imagem não existir, aparece uma
+           imagem padrão automática.
+   ========================================================= */
+const CONQUISTAS = [
+  { id:"primeiro-passo",  nome:"Primeiro Passo",      desc:"Complete sua primeira lição.",              foto:"" , icone:"👣" },
+  { id:"conhecendo-deus", nome:"Conhecendo Deus",     desc:"Termine a Unidade 1 com 100%.",             foto:"" , icone:"✝️" },
+  { id:"sem-erros",       nome:"Lição Perfeita",      desc:"Complete uma lição sem errar nenhuma.",     foto:"" , icone:"⭐" },
+  { id:"fogo-3",          nome:"Chama Acesa",         desc:"Estude 3 dias seguidos.",                   foto:"" , icone:"🔥" },
+  { id:"fogo-7",          nome:"Semana de Fé",        desc:"Estude 7 dias seguidos.",                   foto:"" , icone:"📅" },
+  { id:"fogo-30",         nome:"Fiel Constante",      desc:"Estude 30 dias seguidos.",                  foto:"" , icone:"🏅" },
+  { id:"xp-100",          nome:"Aprendiz",            desc:"Ganhe 100 XP.",                             foto:"" , icone:"💎" },
+  { id:"xp-500",          nome:"Discípulo",           desc:"Ganhe 500 XP.",                             foto:"" , icone:"📖" },
+  { id:"versiculo",       nome:"Guardião do Versículo", desc:"Leia o versículo do dia 5 vezes.",        foto:"" , icone:"📜" },
+  { id:"missao-diaria",   nome:"Missão Cumprida",     desc:"Complete a missão diária.",                 foto:"" , icone:"🎯" },
+  { id:"top-ranking",     nome:"No Topo",             desc:"Chegue ao top 3 da classificação.",         foto:"" , icone:"🏆" },
+  { id:"jornada-completa",nome:"Jornada Completa",    desc:"Termine todas as trilhas.",                 foto:"" , icone:"🕊️" }
+];
+
+const CHAVE = "desafioFe_conquistas";   // onde o progresso fica salvo no navegador
+
+/* ---------- salvar / carregar ---------- */
+function carregar(){
+  try { return JSON.parse(localStorage.getItem(CHAVE)) || []; }
+  catch(e){ return []; }
+}
+function salvar(lista){
+  try { localStorage.setItem(CHAVE, JSON.stringify(lista)); } catch(e){}
+}
+let desbloqueadas = carregar();
+
+/* ---------- imagem padrão (gerada automaticamente) ---------- */
+function imagemPadrao(icone){
+  const svg =
+   `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#5bb8ee"/><stop offset="1" stop-color="#1d8fd4"/>
+      </linearGradient></defs>
+      <rect width="120" height="120" fill="url(#g)"/>
+      <circle cx="60" cy="60" r="44" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4"/>
+      <text x="60" y="60" font-size="48" text-anchor="middle" dominant-baseline="central">${icone}</text>
+    </svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+/* ---------- desenhar a lista ---------- */
+let filtroAtual = "todas";
+
+function desenhar(){
+  const lista = document.getElementById("lista");
+  lista.innerHTML = "";
+
+  const visiveis = CONQUISTAS.filter(c=>{
+    const ok = desbloqueadas.includes(c.id);
+    if (filtroAtual === "desbloqueadas") return ok;
+    if (filtroAtual === "bloqueadas")    return !ok;
+    return true;
+  });
+
+  if (!visiveis.length){
+    lista.innerHTML = '<p class="vazio">Nenhuma conquista aqui ainda. Continue sua jornada! 🕊️</p>';
+  }
+
+  visiveis.forEach((c,i)=>{
+    const ok = desbloqueadas.includes(c.id);
+    const card = document.createElement("article");
+    card.className = "conquista " + (ok ? "desbloqueada" : "bloqueada");
+    card.style.animationDelay = (i*40) + "ms";
+
+    const padrao = imagemPadrao(c.icone);
+    card.innerHTML = `
+      <div class="foto">
+        <img src="${c.foto || padrao}" alt="Foto da conquista ${c.nome}">
+      </div>
+      <div class="info">
+        <h3>${c.nome}</h3>
+        <p>${c.desc}</p>
+        <span class="tag">${ok ? "✔ DESBLOQUEADA" : "🔒 BLOQUEADA"}</span>
+      </div>`;
+
+    // se a foto não carregar, usa a imagem padrão
+    card.querySelector("img").addEventListener("error", e=>{
+      e.target.onerror = null;
+      e.target.src = padrao;
+    });
+
+    lista.appendChild(card);
+  });
+
+  // contador e barra de progresso
+  const total = CONQUISTAS.length;
+  const feitas = CONQUISTAS.filter(c=>desbloqueadas.includes(c.id)).length;
+  document.getElementById("contador").textContent = feitas + "/" + total;
+  document.getElementById("barra").style.width = (total ? feitas/total*100 : 0) + "%";
+}
+
+/* ---------- filtros ---------- */
+document.getElementById("filtros").addEventListener("click", e=>{
+  const b = e.target.closest("button");
+  if (!b) return;
+  filtroAtual = b.dataset.f;
+  document.querySelectorAll("#filtros button").forEach(x=>x.classList.toggle("ativo", x===b));
+  desenhar();
+});
+
+/* ---------- aviso ao desbloquear ---------- */
+function aviso(texto){
+  const t = document.getElementById("toast");
+  t.textContent = texto;
+  t.classList.add("mostrar");
+  setTimeout(()=>t.classList.remove("mostrar"), 2600);
+}
+
+/* =========================================================
+   COMO DESBLOQUEAR UMA CONQUISTA NO RESTO DO SITE
+   Em qualquer página (lição, perfil...), rode:
+
+     const k = "desafioFe_conquistas";
+     const l = JSON.parse(localStorage.getItem(k) || "[]");
+     if (!l.includes("primeiro-passo")) l.push("primeiro-passo");
+     localStorage.setItem(k, JSON.stringify(l));
+
+   Aqui na página, para testar, use no console:
+     desbloquearConquista("primeiro-passo")
+     bloquearTudo()
+   ========================================================= */
+function desbloquearConquista(id){
+  const c = CONQUISTAS.find(x=>x.id===id);
+  if (!c || desbloqueadas.includes(id)) return;
+  desbloqueadas.push(id);
+  salvar(desbloqueadas);
+  desenhar();
+  aviso("🎖️ Conquista desbloqueada: " + c.nome);
+}
+function bloquearTudo(){
+  desbloqueadas = [];
+  salvar(desbloqueadas);
+  desenhar();
+}
+
+desenhar();
+</script>
+</body>
+</html>
