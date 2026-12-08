@@ -117,10 +117,15 @@ botao.addEventListener("click", async () => {
 });
 
 video.addEventListener("ended", () => {
-    localStorage.setItem("desafioIntroConcluida2027", "sim");
-    window.location.href = "index.html";
-});
 
+    localStorage.setItem(
+        "desafioIntroConcluida2027",
+        "sim"
+    );
+
+    window.location.replace("index.html");
+
+});
 video.addEventListener("error", () => {
     erro.textContent = "Não foi possível carregar o vídeo.";
 });
