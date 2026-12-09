@@ -3,6 +3,7 @@
 // DESAFIO DA FÉ — SISTEMA PRINCIPAL
 // ==========================================
 
+
 // ==========================================
 // DADOS SALVOS
 // ==========================================
@@ -32,7 +33,189 @@ let faseAtual = 0;
 let respostaSelecionada = null;
 let respostaConferida = false;
 let respostaCorreta = false;
-let vidas = 5;
+
+
+// ==========================================
+// SISTEMA DE VIDAS
+// ==========================================
+
+const MAX_VIDAS = 5;
+const TEMPO_RECARREGAR = 10 * 60 * 1000;
+
+let vidas = MAX_VIDAS;
+let proximaVida = null;
+
+
+// Carrega as vidas salvas no navegador.
+
+function carregarVidas() {
+
+    const vidasSalvas = localStorage.getItem("desafioVidas");
+    const tempoSalvo = localStorage.getItem("desafioProximaVida");
+
+    if (vidasSalvas === null) {
+        vidas = MAX_VIDAS;
+        proximaVida = null;
+    } else {
+        vidas = Number(vidasSalvas);
+
+        if (!Number.isInteger(vidas)) {
+            vidas = MAX_VIDAS;
+        }
+
+        vidas = Math.max(0, Math.min(MAX_VIDAS, vidas));
+
+        proximaVida = tempoSalvo ? Number(tempoSalvo) : null;
+    }
+
+    if (vidas >= MAX_VIDAS) {
+        vidas = MAX_VIDAS;
+        proximaVida = null;
+    }
+
+    if (vidas < MAX_VIDAS && (!proximaVida || !Number.isFinite(proximaVida))) {
+        proximaVida = Date.now() + TEMPO_RECARREGAR;
+    }
+
+    salvarVidas();
+}
+
+
+// Salva as vidas e o horário da próxima recarga.
+
+function salvarVidas() {
+
+    localStorage.setItem("desafioVidas", vidas);
+
+    if (proximaVida) {
+        localStorage.setItem(
+            "desafioProximaVida",
+            proximaVida
+        );
+    } else {
+        localStorage.removeItem("desafioProximaVida");
+    }
+}
+
+
+// Verifica se alguma vida já foi recuperada.
+
+function processarRecargaVidas() {
+
+    if (vidas >= MAX_VIDAS) {
+        vidas = MAX_VIDAS;
+        proximaVida = null;
+        salvarVidas();
+        return;
+    }
+
+    if (!proximaVida) {
+        proximaVida = Date.now() + TEMPO_RECARREGAR;
+    }
+
+    const agora = Date.now();
+
+    while (vidas < MAX_VIDAS && agora >= proximaVida) {
+
+        vidas++;
+
+        if (vidas < MAX_VIDAS) {
+            proximaVida += TEMPO_RECARREGAR;
+        } else {
+            proximaVida = null;
+        }
+    }
+
+    salvarVidas();
+}
+
+
+// Retira uma vida quando a resposta está errada.
+
+function perderVida() {
+
+    processarRecargaVidas();
+
+    if (vidas <= 0) {
+        return false;
+    }
+
+    vidas--;
+
+    // Inicia a contagem de 10 minutos.
+    if (vidas < MAX_VIDAS && !proximaVida) {
+        proximaVida = Date.now() + TEMPO_RECARREGAR;
+    }
+
+    salvarVidas();
+    atualizar();
+
+    return true;
+}
+
+
+// Formata o tempo em minutos e segundos.
+
+function formatarTempo(ms) {
+
+    const segundos = Math.max(0, Math.ceil(ms / 1000));
+
+    const minutos = Math.floor(segundos / 60);
+    const restoSegundos = segundos % 60;
+
+    return (
+        String(minutos).padStart(2, "0") +
+        ":" +
+        String(restoSegundos).padStart(2, "0")
+    );
+}
+
+
+// Atualiza os números e o contador das vidas.
+
+function atualizarVidasUI() {
+
+    const elementos = [
+        document.getElementById("vidas-lateral"),
+        document.getElementById("vidas-mobile"),
+        document.getElementById("vidas-jogo")
+    ];
+
+    elementos.forEach(elemento => {
+        if (elemento) {
+            elemento.textContent = vidas;
+        }
+    });
+
+    const contador = document.getElementById("vidas-tempo-jogo");
+
+    if (contador) {
+
+        if (vidas >= MAX_VIDAS) {
+            contador.textContent = "Vidas completas!";
+        } else {
+            contador.textContent =
+                "Próxima vida em " +
+                formatarTempo(proximaVida - Date.now());
+        }
+    }
+}
+
+
+// Carrega as vidas ao iniciar o site.
+
+carregarVidas();
+
+
+// Atualiza a contagem a cada segundo.
+
+setInterval(() => {
+
+    processarRecargaVidas();
+
+    atualizarVidasUI();
+
+}, 1000);
 
 
 // ==========================================
@@ -75,6 +258,7 @@ const fases = [
 // ==========================================
 
 const mascote = document.getElementById("mascote");
+
 const mensagemMascote =
     document.getElementById("mascot-message");
 
@@ -383,6 +567,8 @@ function mostrarTelaConclusao() {
 
 function atualizar() {
 
+    processarRecargaVidas();
+
     localStorage.setItem("desafioXP", xp);
 
     localStorage.setItem(
@@ -437,6 +623,7 @@ function atualizar() {
             `${concluidas.length > 0 ? 1 : 0} de 1 lição concluída`;
     }
 
+    atualizarVidasUI();
     atualizarTrilhas();
 }
 
@@ -493,6 +680,20 @@ function irParaTrilhas() {
 
 function abrirFase(indice) {
 
+    processarRecargaVidas();
+
+    if (vidas <= 0) {
+
+        alert(
+            "Você está sem vidas! 💙\n\n" +
+            "Aguarde a próxima vida ser recuperada.\n" +
+            "Tempo restante: " +
+            formatarTempo(proximaVida - Date.now())
+        );
+
+        return;
+    }
+
     if (indice < 0 || indice >= fases.length) return;
 
     if (indice > 0 && !concluidas.includes(indice - 1)) {
@@ -518,6 +719,13 @@ function abrirFase(indice) {
 // ==========================================
 
 function mostrarPergunta() {
+
+    processarRecargaVidas();
+
+    if (vidas <= 0) {
+        fecharFase();
+        return;
+    }
 
     const fase = fases[faseAtual];
 
@@ -558,6 +766,8 @@ function mostrarPergunta() {
         answers.appendChild(botao);
     });
 
+    atualizarVidasUI();
+
     reagirMascote("normal");
 }
 
@@ -568,7 +778,7 @@ function mostrarPergunta() {
 
 function selecionarResposta(indice, botao) {
 
-    if (respostaConferida) return;
+    if (respostaConferida || vidas <= 0) return;
 
     respostaSelecionada = indice;
 
@@ -633,26 +843,51 @@ function conferirResposta() {
 
     } else {
 
-        feedback.innerHTML = `
-            💙 Não foi dessa vez!<br><br>
-            A resposta correta é:
-            <strong>${fase.respostas[fase.correta]}</strong>.<br><br>
-            ${fase.mensagem}<br><br>
-            📖 ${fase.versiculo}
-        `;
+        perderVida();
+
+        if (vidas > 0) {
+
+            feedback.innerHTML = `
+                💙 Não foi dessa vez!<br><br>
+                A resposta correta é:
+                <strong>${fase.respostas[fase.correta]}</strong>.<br><br>
+                ${fase.mensagem}<br><br>
+                📖 ${fase.versiculo}<br><br>
+                ❤️ Você ainda tem <strong>${vidas} vidas</strong>.
+            `;
+
+            nextButton.textContent = "TENTAR NOVAMENTE";
+
+        } else {
+
+            feedback.innerHTML = `
+                💙 Suas vidas acabaram por enquanto!<br><br>
+                A resposta correta é:
+                <strong>${fase.respostas[fase.correta]}</strong>.<br><br>
+                ${fase.mensagem}<br><br>
+                📖 ${fase.versiculo}<br><br>
+                ⏳ Sua próxima vida chegará em
+                <strong id="tempo-feedback">10:00</strong>.
+            `;
+
+            nextButton.classList.add("hidden");
+
+        }
 
         feedback.className = "feedback errado";
 
         reagirMascote("triste");
-
-        nextButton.textContent = "TENTAR NOVAMENTE";
     }
 
     document.getElementById("lesson-bar").style.width = "100%";
 
     checkButton.classList.add("hidden");
 
-    nextButton.classList.remove("hidden");
+    if (vidas > 0 || acertou) {
+        nextButton.classList.remove("hidden");
+    }
+
+    atualizarVidasUI();
 }
 
 
@@ -661,6 +896,14 @@ function conferirResposta() {
 // ==========================================
 
 function proximaEtapa() {
+
+    processarRecargaVidas();
+
+    // Se errou e não tem mais vidas, não permite continuar.
+
+    if (!respostaCorreta && vidas <= 0) {
+        return;
+    }
 
     // Se errou, permite tentar novamente.
 
@@ -722,3 +965,4 @@ criarTelaConclusao();
 atualizar();
 
 reagirMascote("normal");
+
