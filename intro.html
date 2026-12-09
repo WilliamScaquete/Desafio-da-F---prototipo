@@ -1,138 +1,300 @@
 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#ffffff">
 
-    <title>Desafio da Fé | Bem-vindo</title>
+    <script>
+    if (
+        localStorage.getItem("desafioIntroConcluida2027")
+        !== "sim"
+    ) {
+        window.location.replace("intro.html");
+    }
+</script>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html, body {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background: #000;
-            font-family: Arial, sans-serif;
-        }
-
-        .tela {
-            position: fixed;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-            background: #000;
-        }
-
-        video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .inicio {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: rgba(0,0,0,.45);
-        }
-
-        .inicio button {
-            background: #168bd2;
-            color: white;
-            border: none;
-            border-radius: 15px;
-            padding: 20px 35px;
-            font-size: 17px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .inicio button:hover {
-            background: #0865a5;
-        }
-
-        .oculto {
-            display: none !important;
-        }
-
-        #erro {
-            position: absolute;
-            bottom: 25px;
-            left: 10px;
-            right: 10px;
-            color: white;
-            text-align: center;
-            font-size: 14px;
-        }
-    </style>
+    <title>Desafio da Fé | Sua jornada começa aqui</title>
+    
+    <link rel="stylesheet" href="style.css">
+   <link rel="icon" type="image/png" href="imagens/logo.png">
 </head>
 
 <body>
 
-<div class="tela">
+<div class="layout">
 
-    <video id="videoIntro" playsinline preload="auto">
-        <source src="./intro.mp4" type="video/mp4">
-    </video>
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+        <a href="#" class="logo">
+            <span class="logo-cross">✝</span>
+            DESAFIO
+            <strong>DA FÉ.</strong>
+        </a>
 
-    <div class="inicio" id="telaInicio">
-        <button id="botaoIniciar">
-            ▶ INICIAR EXPERIÊNCIA
-        </button>
-    </div>
+        <nav>
+            <button class="nav-item active">🏠 <span>INÍCIO</span></button>
 
-    <p id="erro"></p>
+            <button class="nav-item" onclick="irParaTrilhas()">🗺️ <span>TRILHAS</span></button>
+            
+            <button class="nav-item" onclick="window.location.href='competicao.html'">
+                🏆 <span>CLASSIFICAÇÃO</span>
+            </button>
+
+            <button class="nav-item" onclick="window.location.href='conquistas.html'">
+                 🎖️ <span>CONQUISTAS</span>
+            </button>
+
+            <button class="nav-item" onclick="window.location.href='perfil.html'">
+                👤 <span>PERFIL</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Uma jornada de fé.</p>
+            <small>DESAFIO DA FÉ © 2026</small>
+        </div>
+    </aside>
+
+    <!-- ÁREA CENTRAL -->
+    <main class="content">
+
+        <div class="mobile-header">
+            <strong>DESAFIO DA FÉ.</strong>
+            <span>❤️ <b id="vidas-mobile">5</b></span>
+            <span>⭐ <b id="xp-mobile">0</b></span>
+        </div>
+
+        <section class="unit-header">
+
+            <div class="unit-info">
+                <span>UNIDADE 1</span>
+                <h1>Conhecendo Deus</h1>
+                <p>Descubra quem Deus é e conheça o amor de Jesus.</p>
+            </div>
+
+            <div class="unit-progress">
+                <strong id="porcentagem">0%</strong>
+                <div class="progress-track">
+                    <div id="barra-progresso"></div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CAMINHO DAS FASES -->
+        <section class="learning-area" id="trilhas">
+
+            <div class="mascot-area">
+
+                <img
+                    src="imagens/mascote.png"
+                    alt="Pombinha do Desafio da Fé"
+                    class="mascote"
+                    id="mascote"
+                >
+
+                <div class="mascot-message" id="mascot-message">
+                    Olá! Vamos aprender sobre Deus? 💙
+                </div>
+
+            </div>
+
+            <div class="path-container">
+
+                <div class="start-label">
+                    COMECE SUA JORNADA
+                </div>
+
+                <div class="path-line"></div>
+
+                <div class="lesson-node node-one">
+                    <button class="lesson-button" id="node-0"
+                        onclick="abrirFase(0)">
+                        ✝
+                    </button>
+                    <span>1. Deus me criou</span>
+                </div>
+
+                <div class="lesson-node node-two">
+                    <button class="lesson-button locked" id="node-1"
+                        onclick="abrirFase(1)" disabled>
+                        🔒
+                    </button>
+                    <span>2. Jesus é meu amigo</span>
+                </div>
+
+                <div class="lesson-node node-three">
+                    <button class="lesson-button locked" id="node-2"
+                        onclick="abrirFase(2)" disabled>
+                        🔒
+                    </button>
+                    <span>3. Deus está comigo</span>
+                </div>
+
+                <div class="lesson-node node-four">
+                    <button class="lesson-button locked" disabled>
+                        🔒
+                    </button>
+                    <span>4. Conversando com Deus</span>
+                </div>
+
+                <div class="lesson-node node-five">
+                    <button class="lesson-button locked" disabled>
+                        🔒
+                    </button>
+                    <span>5. Conhecendo a Bíblia</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PAINEL DIREITO -->
+    <aside class="right-panel">
+
+        <div class="stats">
+
+            <div class="stat">
+                <span>🔥</span>
+                <div>
+                    <b id="sequencia">0</b>
+                    <small>DIAS</small>
+                </div>
+            </div>
+
+            <div class="stat">
+                <span>💎</span>
+                <div>
+                    <b id="xp-lateral">0</b>
+                    <small>XP</small>
+                </div>
+            </div>
+
+            <div class="stat">
+                <span>❤️</span>
+                <div>
+                    <b id="vidas-lateral">5</b>
+                    <small>VIDAS</small>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="side-card mission-card">
+            <h3>🎯 Sua missão diária</h3>
+
+            <p>
+                Complete uma lição e aprenda algo novo sobre Deus!
+            </p>
+
+            <div class="mission-track">
+                <div id="missao-barra"></div>
+            </div>
+
+            <small id="missao-texto">
+                0 de 1 lição concluída
+            </small>
+        </div>
+
+        <div class="side-card verse-card">
+            <h3>📖 Versículo do dia</h3>
+
+            <p class="verse">
+                "Eu sou o caminho, a verdade e a vida."
+            </p>
+
+            <strong>João 14:6</strong>
+        </div>
+
+        <div class="side-card remember-card">
+            <h3>⭐ Lembre-se</h3>
+
+            <p>
+                Você não está apenas aprendendo.
+                Está construindo uma caminhada com Deus.
+            </p>
+
+            <span>❤️</span>
+        </div>
+
+    </aside>
 
 </div>
 
-<script>
-const video = document.getElementById("videoIntro");
-const telaInicio = document.getElementById("telaInicio");
-const botao = document.getElementById("botaoIniciar");
-const erro = document.getElementById("erro");
+<!-- TELA DAS PERGUNTAS -->
+<div id="lesson-screen" class="lesson-screen hidden">
 
-botao.addEventListener("click", async () => {
-    try {
-        video.currentTime = 0;
-        video.muted = false;
-        video.volume = 1;
+    <div class="lesson-top">
 
-        await video.play();
+        <button onclick="fecharFase()">✕</button>
 
-        telaInicio.classList.add("oculto");
+        <div class="lesson-progress">
+            <div id="lesson-bar"></div>
+        </div>
 
-    } catch (e) {
-        erro.textContent = "Erro ao iniciar o vídeo.";
-        console.error(e);
-    }
-});
+      <div class="vidas-container">
+    <span class="vidas-numero">
+        ❤️ <b id="vidas-jogo">5</b>
+    </span>
+    <small id="vidas-tempo-jogo">Vidas completas!</small>
+</div>
 
-video.addEventListener("ended", () => {
+</div> <!-- FIM DO lesson-top -->
 
-    localStorage.setItem(
-        "desafioIntroConcluida2027",
-        "sim"
-    );
+<div class="lesson-content">
 
-    window.location.replace("index.html");
+        <span class="lesson-label">DESAFIO DA FÉ</span>
 
-});
-video.addEventListener("error", () => {
-    erro.textContent = "Não foi possível carregar o vídeo.";
-});
-</script>
+        <h2 id="lesson-title"></h2>
+
+       <p id="lesson-question"></p>
+
+<!-- POMBINHA INTERATIVA NA LIÇÃO -->
+<div class="mascote-licao-area">
+
+    <img
+        src="imagens/mascote.png"
+        alt="Pombinha do Desafio da Fé"
+        id="mascote-licao"
+        class="mascote-licao"
+    >
+
+    <div
+        class="mascote-licao-message"
+        id="mascot-message-licao"
+        aria-live="polite"
+    >
+        Vamos pensar juntos? 💙
+    </div>
+
+</div>
+
+<div id="answers"></div>
+
+        <div id="feedback"></div>
+
+        <button id="check-button"
+            onclick="conferirResposta()" disabled>
+            CONFERIR
+        </button>
+
+        <button id="next-button"
+            class="hidden" onclick="proximaEtapa()">
+            CONTINUAR
+        </button>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT INTEGRADO -->
+<script src="script.js"></script>
 
 </body>
 </html>
